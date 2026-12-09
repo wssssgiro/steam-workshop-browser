@@ -1,41 +1,42 @@
 # Steam Workshop Browser
 
-**Русский** | [English](README.en.md)
+[Русская версия](README.ru.md) | **English**
 
-Обозреватель и загрузчик модов Steam Workshop для Windows: встроенный браузер мастерской,
-корзина, очередь загрузок, менеджер установленных модов и проверка обновлений.
+A Steam Workshop browser and mod downloader for Windows: a built-in Workshop browser,
+a cart, a download queue, an installed-mods manager, and update checks.
 
 ![Steam Workshop Browser](screenshot.png)
 
-## Возможности
+## Features
 
-- **Встроенный браузер мастерской** (WebView2) с кнопкой «Добавить» прямо на карточках модов.
-- **Корзина и пакетный импорт**: ссылки, списки модов и целые коллекции Workshop.
-- **Несколько каналов загрузки**: SteamKit → SteamCMD → прямая ссылка → внешние зеркала,
-  с автоматическим переходом на следующий канал при отказе.
-- **Зеркала с авторотацией**: если одно зеркало недоступно, приложение перебирает остальные
-  и запоминает рабочее; ошибки различаются по причине (DNS, 429, 5xx).
-- **Докачка** больших модов по чанкам (`.swbpart` / `.swbstate`), пауза, отмена, повтор.
-- **Проверка целостности** после скачивания — сверка размера с данными Workshop.
-- **Папки по играм**: отдельный путь сохранения и правило имени папки для каждого AppID.
-- **Менеджер установленных модов**: сканирование папок, удаление, переход на страницу мода.
-- **История загрузок** и **проверка обновлений модов** (сравнение manifest с актуальным).
-- **Прогресс со скоростью и ETA**, уведомление о завершении очереди, иконка в трее.
-- **Тёмная и светлая темы**, русский и английский интерфейс, масштаб интерфейса.
-- **Проверка обновлений приложения** по последнему релизу на GitHub.
+- **Built-in Workshop browser** (WebView2) with an "Add" button right on mod cards.
+- **Cart and batch import**: mod links, mod lists, and entire Workshop collections.
+- **Multiple download channels**: SteamKit → SteamCMD → direct URL → public mirrors,
+  automatically falling back to the next channel on failure.
+- **Mirror rotation**: if one mirror is down, the app tries the others and remembers
+  the working one; errors are reported accurately (DNS, 429, 5xx).
+- **Resumable downloads** for large mods, chunk by chunk (`.swbpart` / `.swbstate`),
+  with pause, cancel, and retry.
+- **Integrity check** after download — the result is compared against Workshop sizes.
+- **Per-game folders**: separate destination path and folder-naming rule for each AppID.
+- **Installed mods manager**: scan folders, delete mods, open the mod page.
+- **Download history** and **mod update checks** (compares stored manifests with the current ones).
+- **Progress with speed and ETA**, queue-finished notification, and a tray icon.
+- **Dark and light themes**, English and Russian UI, interface scale.
+- **Application update check** against the latest GitHub release.
 
-## Требования
+## Requirements
 
 - Windows 10/11 (x64)
-- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) — если используете
-  сборку без self-contained публикации
-- [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) — обычно уже
-  установлен вместе с Windows
-- Игра, для которой скачиваются моды, должна быть в библиотеке Steam — Valve отдаёт файлы
-  Workshop только владельцам игры. Без покупки работают только те игры, где разрешён
-  анонимный доступ.
+- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) — only for builds
+  that are not self-contained
+- [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) — usually
+  already installed with Windows
+- The game you download mods for must be in your Steam library, because Valve only serves
+  Workshop files to game owners. Without owning the game, only titles that allow anonymous
+  downloads will work.
 
-## Сборка из исходников
+## Building from source
 
 ```powershell
 git clone https://github.com/wssssgiro/steam-workshop-browser.git
@@ -43,53 +44,54 @@ cd steam-workshop-browser
 dotnet build SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release
 ```
 
-Запуск собранного приложения:
+Run the built application:
 
 ```powershell
 .\SteamWorkshopBrowser\bin\Release\net8.0-windows\win-x64\SteamWorkshopBrowser.exe
 ```
 
-Публикация готового каталога:
+Publish a ready-to-use folder:
 
 ```powershell
-# компактная сборка (~5 МБ): нужен установленный .NET 8 Desktop Runtime
+# compact build (~5 MB): requires the .NET 8 Desktop Runtime to be installed
 dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r win-x64 --self-contained false -o dist
 
-# самодостаточная сборка (~65 МБ): .NET внутри, ничего доустанавливать не нужно
+# self-contained build (~65 MB): the runtime is bundled, nothing else to install
 dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r win-x64 --self-contained true -o dist-full
 ```
 
-## Где хранятся данные
+## Where data is stored
 
 `%LOCALAPPDATA%\SteamWorkshopBrowser`
 
-- `settings.json` — настройки, профили игр
-- `history.json` — история загрузок
-- `logs\` — журналы по дням
-- `staging\` — временные файлы загрузки
+- `settings.json` — settings and per-game profiles
+- `history.json` — download history
+- `logs\` — daily logs
+- `staging\` — temporary download files
 
-Моды по умолчанию складываются в `Documents\SteamWorkshopMods\<AppID>\`.
+By default mods are saved to `Documents\SteamWorkshopMods\<AppID>\`.
 
-## Структура проекта
+## Project structure
 
 ```text
 SteamWorkshopBrowser/
-├── Models/        модели настроек, модов, загрузок
-├── Services/      Steam API, SteamKit, SteamCMD, зеркала, оркестратор загрузок
-├── ViewModels/    MVVM-модели экранов
-├── Views/         XAML-окна (главное, вход, пакетный импорт)
-├── Helpers/       конвертеры, файловые утилиты, тёмный заголовок
-└── Resources/     стили, строки ru/en, JS-инъекция в мастерскую
+├── Models/        settings, mod, and download models
+├── Services/      Steam API, SteamKit, SteamCMD, mirrors, download orchestrator
+├── ViewModels/    MVVM view models
+├── Views/         XAML windows (main, login, batch import)
+├── Helpers/       converters, file utilities, dark title bar
+└── Resources/     styles, ru/en strings, Workshop JS injection
 ```
 
-## Ограничения и правовая заметка
+## Limitations and legal notice
 
-- Проект не связан с Valve и не распространяет контент модов. Он лишь скачивает файлы,
-  к которым у вашего аккаунта есть доступ.
-- Обход возрастных ограничений Steam и загрузка контента без прав может нарушать
-  пользовательское соглашение Steam. Используйте на свой риск.
-- Зеркала — сторонние сервисы, их доступность и поведение не контролируются проектом.
+- This project is not affiliated with Valve and does not distribute mod content. It only
+  downloads files your account already has access to.
+- Bypassing Steam age gates and downloading content without rights may violate the Steam
+  Subscriber Agreement. Use at your own risk.
+- Mirrors are third-party services; their availability and behaviour are outside this
+  project's control.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
