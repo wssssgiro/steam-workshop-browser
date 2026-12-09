@@ -51,3 +51,7 @@ downloade.py
 *.png.tmp
 verify-*.png
 theme-*.png
+
+# Локальные заметки и скриншоты (не публикуются)
+docs/
+
