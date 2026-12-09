@@ -68,24 +68,6 @@ dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r wi
 
 Моды по умолчанию складываются в `Documents\SteamWorkshopMods\<AppID>\`.
 
-## Проверка обновлений приложения
-
-Приложение обращается к GitHub Releases API:
-
-```text
-GET https://api.github.com/repos/wssssgiro/steam-workshop-browser/releases/latest
-```
-
-- Репозиторий задаётся в настройках (поле «GitHub-репозиторий», формат `owner/repo`);
-  по умолчанию стоит `wssssgiro/steam-workshop-browser`.
-- Версия приложения сравнивается с `tag_name` релиза (тег можно писать как `v1.1.0`).
-- Если репозиторий или релиз не найдены, приложение покажет понятное сообщение, а не «не настроено».
-- Для приватного репозитория GitHub API без токена отвечает `404`, поэтому проверка обновлений
-  рассчитана на публичный репозиторий.
-
-Чтобы проверка находила обновления, создайте релиз с тегом, например `v1.1.0`, и приложите
-собранный архив как asset.
-
 ## Структура проекта
 
 ```text
