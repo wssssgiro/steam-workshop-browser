@@ -14,6 +14,7 @@
 # Publish output
 publish/
 publish-*/
+dist/
 *.publishproj
 
 # Test results

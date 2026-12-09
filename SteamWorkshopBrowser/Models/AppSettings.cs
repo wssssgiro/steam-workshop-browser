@@ -38,7 +38,7 @@ public sealed class AppSettings
     /// GitHub-репозиторий для проверки обновлений в формате "owner/repo".
     /// Если задан, кнопка «Проверить обновления» смотрит последний релиз на GitHub.
     /// </summary>
-    public string GitHubRepo { get; set; } = "Denco/steam-workshop-browser";
+    public string GitHubRepo { get; set; } = "wssssgiro/steam-workshop-browser";
 
     /// <summary>Профили путей, отдельные для каждого AppID.</summary>
     public Dictionary<string, GameProfile> Games { get; set; } = new(StringComparer.OrdinalIgnoreCase);
