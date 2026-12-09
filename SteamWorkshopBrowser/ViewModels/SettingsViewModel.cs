@@ -7,10 +7,29 @@ using SteamWorkshopBrowser.Services;
 
 namespace SteamWorkshopBrowser.ViewModels;
 
-public sealed class ChoiceOption<T>
+public sealed class ChoiceOption<T> : System.ComponentModel.INotifyPropertyChanged
 {
+    private string _label = string.Empty;
+
     public required T Value { get; init; }
-    public required string Label { get; init; }
+
+    /// <summary>Подпись можно менять на месте при смене языка, не пересоздавая список.</summary>
+    public required string Label
+    {
+        get => _label;
+        set
+        {
+            if (_label == value)
+            {
+                return;
+            }
+
+            _label = value;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(Label)));
+        }
+    }
+
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>
     /// ComboBox в кастомном шаблоне показывает SelectionBoxItem напрямую,
@@ -59,15 +78,71 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     public List<ChoiceOption<string>> Languages { get; private set; } = new();
-    public List<ChoiceOption<string>> Themes { get; private set; } = new();
-    public List<ChoiceOption<DownloadEngine>> Engines { get; private set; } = new();
-    public List<ChoiceOption<FolderNamingMode>> FolderNamings { get; private set; } = new();
 
-    [ObservableProperty]
+    /// <summary>
+    /// Списки создаются один раз и живут всё время работы. Подписи меняются на месте:
+    /// замена ItemsSource заставляла ComboBox терять выбранное значение.
+    /// </summary>
+    public System.Collections.ObjectModel.ObservableCollection<ChoiceOption<string>> Themes { get; } = new()
+    {
+        new() { Value = "dark", Label = "Dark" },
+        new() { Value = "light", Label = "Light" }
+    };
+
+    public System.Collections.ObjectModel.ObservableCollection<ChoiceOption<DownloadEngine>> Engines { get; } = new()
+    {
+        new() { Value = DownloadEngine.Auto, Label = "Auto" },
+        new() { Value = DownloadEngine.SteamKit, Label = "SteamKit" },
+        new() { Value = DownloadEngine.SteamCmd, Label = "SteamCmd" },
+        new() { Value = DownloadEngine.DirectUrl, Label = "DirectUrl" }
+    };
+
+    public System.Collections.ObjectModel.ObservableCollection<ChoiceOption<FolderNamingMode>> FolderNamings { get; } = new()
+    {
+        new() { Value = FolderNamingMode.Title, Label = "Title" },
+        new() { Value = FolderNamingMode.ModId, Label = "ModId" }
+    };
+
     private string _selectedLanguage = "ru";
-
-    [ObservableProperty]
     private string _selectedTheme = "dark";
+
+    /// <summary>
+    /// При смене ItemsSource ComboBox кратковременно записывает в SelectedValue пустое
+    /// значение. Без защиты это обнуляло выбор, и язык/тема «слетали» после сохранения.
+    /// </summary>
+    public string SelectedLanguage
+    {
+        get => _selectedLanguage;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return;
+            }
+
+            if (SetProperty(ref _selectedLanguage, value))
+            {
+                ApplyLanguageSelection(value);
+            }
+        }
+    }
+
+    public string SelectedTheme
+    {
+        get => _selectedTheme;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return;
+            }
+
+            if (SetProperty(ref _selectedTheme, value))
+            {
+                ApplyThemeSelection(value);
+            }
+        }
+    }
 
     [ObservableProperty]
     private int _maxParallelDownloads = 2;
@@ -174,7 +249,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
-    partial void OnSelectedLanguageChanged(string value)
+    private void ApplyLanguageSelection(string value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
@@ -194,7 +269,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         RebuildOptions();
     }
 
-    partial void OnSelectedThemeChanged(string value)
+    private void ApplyThemeSelection(string value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
@@ -356,7 +431,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
 
         _services.Settings.Save();
-        _services.Localization.SetLanguage(SelectedLanguage);
+
+        // Пересобирать списки настроек нужно только при реальной смене языка:
+        // иначе каждое сохранение сбрасывало выбранные значения в выпадающих списках.
+        if (!string.Equals(_services.Localization.Language, SelectedLanguage, StringComparison.OrdinalIgnoreCase))
+        {
+            _services.Localization.SetLanguage(SelectedLanguage);
+        }
+
         ThemeService.Apply(SelectedTheme);
         StatusMessage = _services.Localization.Get("Settings_Saved");
         LanguageChanged?.Invoke();
@@ -386,28 +468,22 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private void RebuildOptions()
     {
-        Themes = new List<ChoiceOption<string>>
-        {
-            new() { Value = "dark", Label = _services.Localization.Get("Theme_Dark") },
-            new() { Value = "light", Label = _services.Localization.Get("Theme_Light") }
-        };
+        // Обновляем только подписи: сами списки не пересоздаются, поэтому
+        // ComboBox сохраняет выбранный элемент.
+        Themes[0].Label = _services.Localization.Get("Theme_Dark");
+        Themes[1].Label = _services.Localization.Get("Theme_Light");
 
-        Engines = new List<ChoiceOption<DownloadEngine>>
-        {
-            new() { Value = DownloadEngine.Auto, Label = _services.Localization.Get("Engine_Auto") },
-            new() { Value = DownloadEngine.SteamKit, Label = _services.Localization.Get("Engine_SteamKit") },
-            new() { Value = DownloadEngine.SteamCmd, Label = _services.Localization.Get("Engine_SteamCmd") },
-            new() { Value = DownloadEngine.DirectUrl, Label = _services.Localization.Get("Engine_DirectUrl") }
-        };
+        Engines[0].Label = _services.Localization.Get("Engine_Auto");
+        Engines[1].Label = _services.Localization.Get("Engine_SteamKit");
+        Engines[2].Label = _services.Localization.Get("Engine_SteamCmd");
+        Engines[3].Label = _services.Localization.Get("Engine_DirectUrl");
 
-        FolderNamings = new List<ChoiceOption<FolderNamingMode>>
-        {
-            new() { Value = FolderNamingMode.Title, Label = _services.Localization.Get("Folder_Title") },
-            new() { Value = FolderNamingMode.ModId, Label = _services.Localization.Get("Folder_ModId") }
-        };
+        FolderNamings[0].Label = _services.Localization.Get("Folder_Title");
+        FolderNamings[1].Label = _services.Localization.Get("Folder_ModId");
 
-        OnPropertyChanged(nameof(Themes));
-        OnPropertyChanged(nameof(Engines));
-        OnPropertyChanged(nameof(FolderNamings));
+        OnPropertyChanged(nameof(SelectedTheme));
+        OnPropertyChanged(nameof(SelectedLanguage));
+        OnPropertyChanged(nameof(SelectedEngine));
+        OnPropertyChanged(nameof(SelectedFolderNaming));
     }
 }
