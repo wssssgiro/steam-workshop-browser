@@ -1,0 +1,303 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="App_Title">Steam Workshop Browser</sys:String>
+    <sys:String x:Key="App_Subtitle">Steam Workshop mod downloader</sys:String>
+
+    <sys:String x:Key="Nav_Browser">Browser</sys:String>
+    <sys:String x:Key="Nav_Downloads">Downloads</sys:String>
+    <sys:String x:Key="Nav_History">History</sys:String>
+    <sys:String x:Key="Nav_Settings">Settings</sys:String>
+    <sys:String x:Key="Nav_Log">Log</sys:String>
+
+    <sys:String x:Key="Header_SearchPlaceholder">Search Steam games…</sys:String>
+    <sys:String x:Key="Header_Search">Search</sys:String>
+    <sys:String x:Key="Header_OpenWorkshop">Open Workshop</sys:String>
+    <sys:String x:Key="Header_NoGame">No game selected</sys:String>
+    <sys:String x:Key="Zoom_In">Larger (Ctrl +)</sys:String>
+    <sys:String x:Key="Zoom_Out">Smaller (Ctrl −)</sys:String>
+    <sys:String x:Key="Zoom_Tip">Interface scale. Ctrl plus/minus, Ctrl+0 to reset</sys:String>
+    <sys:String x:Key="Header_Login">Sign in to Steam</sys:String>
+    <sys:String x:Key="Header_LoggedIn">Steam: {0}</sys:String>
+    <sys:String x:Key="Header_Logout">Sign out</sys:String>
+
+    <sys:String x:Key="Btn_Back">Back</sys:String>
+    <sys:String x:Key="Btn_Forward">Forward</sys:String>
+    <sys:String x:Key="Btn_Refresh">Refresh</sys:String>
+    <sys:String x:Key="Btn_Go">Go</sys:String>
+    <sys:String x:Key="Btn_Browse">Browse…</sys:String>
+    <sys:String x:Key="Btn_OpenFolder">Open folder</sys:String>
+
+    <sys:String x:Key="Cart_Title">Cart</sys:String>
+    <sys:String x:Key="Cart_Hint">Click “+ Add” on a mod card or on the mod page — it will show up here.</sys:String>
+    <sys:String x:Key="Cart_Empty">The cart is empty. Open a game Workshop and click “+ Add” on a mod card.</sys:String>
+    <sys:String x:Key="Cart_IncludeDeps">Add dependencies</sys:String>
+    <sys:String x:Key="Cart_DownloadAll">Download all</sys:String>
+    <sys:String x:Key="Cart_Clear">Clear</sys:String>
+    <sys:String x:Key="Cart_Remove">Remove</sys:String>
+    <sys:String x:Key="Cart_Download">Download</sys:String>
+    <sys:String x:Key="Cart_Count_One">{0} mod</sys:String>
+    <sys:String x:Key="Cart_Count_Few">{0} mods</sys:String>
+    <sys:String x:Key="Cart_Count_Many">{0} mods</sys:String>
+    <sys:String x:Key="Cart_Total">Total: {0}</sys:String>
+    <sys:String x:Key="Cart_Collection">Collection</sys:String>
+    <sys:String x:Key="Cart_Dock">Move the cart to the left or right</sys:String>
+    <sys:String x:Key="Cart_Hide">Hide the cart</sys:String>
+    <sys:String x:Key="Cart_Show">Show the cart</sys:String>
+    <sys:String x:Key="Cart_Toggle">Show or hide the cart</sys:String>
+
+    <sys:String x:Key="Downloads_Title">Downloads</sys:String>
+    <sys:String x:Key="Downloads_Empty">The download queue is empty. Add mods to the cart and press “Download”.</sys:String>
+    <sys:String x:Key="Downloads_PauseAll">Pause</sys:String>
+    <sys:String x:Key="Downloads_ResumeAll">Resume</sys:String>
+    <sys:String x:Key="Downloads_CancelAll">Cancel all</sys:String>
+    <sys:String x:Key="Downloads_ClearFinished">Clear finished</sys:String>
+    <sys:String x:Key="Downloads_Overall">Overall progress</sys:String>
+    <sys:String x:Key="Downloads_RetryLoginHint">Some mods are waiting for a Steam sign-in. Sign in to retry them.</sys:String>
+    <sys:String x:Key="Downloads_RetryLogin">Retry after sign-in</sys:String>
+    <sys:String x:Key="Downloads_Summary">Active: {0} · Queued: {1} · Done: {2}</sys:String>
+    <sys:String x:Key="Downloads_Source">Source</sys:String>
+
+    <sys:String x:Key="History_Title">History</sys:String>
+    <sys:String x:Key="History_Empty">History is empty.</sys:String>
+    <sys:String x:Key="History_CheckUpdates">Check for updates</sys:String>
+    <sys:String x:Key="History_DownloadUpdates">Download updates</sys:String>
+    <sys:String x:Key="History_Clear">Clear history</sys:String>
+    <sys:String x:Key="History_OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="History_Redownload">Download again</sys:String>
+    <sys:String x:Key="History_Col_Title">Mod</sys:String>
+    <sys:String x:Key="History_Col_Game">Game</sys:String>
+    <sys:String x:Key="History_Col_Size">Size</sys:String>
+    <sys:String x:Key="History_Col_Date">Date</sys:String>
+    <sys:String x:Key="History_Col_Source">Source</sys:String>
+    <sys:String x:Key="History_Col_Actions">Actions</sys:String>
+    <sys:String x:Key="History_Checking">Checking for updates…</sys:String>
+    <sys:String x:Key="History_UpdatesFound">Updates available: {0}</sys:String>
+    <sys:String x:Key="History_NoUpdates">No updates found.</sys:String>
+    <sys:String x:Key="History_Unavailable">The mod is no longer available.</sys:String>
+    <sys:String x:Key="History_ClearConfirm">Delete the entire download history? The mod files stay on disk.</sys:String>
+    <sys:String x:Key="History_Cleared">History cleared.</sys:String>
+
+    <sys:String x:Key="Settings_Title">Settings</sys:String>
+    <sys:String x:Key="Settings_Language">Interface language</sys:String>
+    <sys:String x:Key="Settings_Parallel">Concurrent downloads</sys:String>
+    <sys:String x:Key="Settings_Retries">Retries on error</sys:String>
+    <sys:String x:Key="Settings_Theme">Interface theme</sys:String>
+    <sys:String x:Key="Theme_Dark">Dark</sys:String>
+    <sys:String x:Key="Theme_Light">Light</sys:String>
+    <sys:String x:Key="Settings_Engine">Download engine</sys:String>
+    <sys:String x:Key="Settings_AddDeps">Add dependencies by default</sys:String>
+    <sys:String x:Key="Settings_FolderNaming">Mod folder name</sys:String>
+    <sys:String x:Key="Settings_Move">Move mods into the game folder after download</sys:String>
+    <sys:String x:Key="Settings_SteamCmd">Path to steamcmd.exe</sys:String>
+    <sys:String x:Key="Settings_GameFolder">Mod folder for the current game</sys:String>
+    <sys:String x:Key="Settings_OpenRoot">Open shared folder</sys:String>
+    <sys:String x:Key="Settings_Save">Save</sys:String>
+    <sys:String x:Key="Settings_Saved">Settings saved.</sys:String>
+    <sys:String x:Key="Settings_CheckAppUpdate">Check for app updates</sys:String>
+    <sys:String x:Key="Settings_CurrentVersion">Version: {0}</sys:String>
+    <sys:String x:Key="Settings_UpdateAvailable">Version {0} is available: {1}</sys:String>
+    <sys:String x:Key="Settings_NoUpdates">You have the latest version {0}.</sys:String>
+    <sys:String x:Key="Settings_UpdateCheckDisabled">Update check is not configured: set a GitHub repository (owner/repo) below.</sys:String>
+    <sys:String x:Key="Settings_GitHubRepo">GitHub repository for update checks</sys:String>
+    <sys:String x:Key="Settings_OpenUpdate">Open release page</sys:String>
+    <sys:String x:Key="Settings_NeedGame">Select a game in the browser first.</sys:String>
+    <sys:String x:Key="Settings_ModsRoot">Shared mods folder</sys:String>
+
+    <sys:String x:Key="Log_Title">Log</sys:String>
+    <sys:String x:Key="Log_OpenFile">Open log file</sys:String>
+    <sys:String x:Key="Log_Empty">No entries yet.</sys:String>
+
+    <sys:String x:Key="Common_Open">Open</sys:String>
+    <sys:String x:Key="Common_Remove">Remove</sys:String>
+    <sys:String x:Key="Common_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common_Retry">Retry</sys:String>
+    <sys:String x:Key="Common_Pause">Pause</sys:String>
+    <sys:String x:Key="Common_Resume">Resume</sys:String>
+    <sys:String x:Key="Common_Close">Close</sys:String>
+
+    <sys:String x:Key="Engine_Auto">Auto (SteamKit → SteamCMD → direct URL)</sys:String>
+    <sys:String x:Key="Engine_SteamKit">SteamKit2 (recommended)</sys:String>
+    <sys:String x:Key="Engine_SteamCmd">SteamCMD</sys:String>
+    <sys:String x:Key="Engine_DirectUrl">Direct URL</sys:String>
+    <sys:String x:Key="Folder_Title">By mod title</sys:String>
+    <sys:String x:Key="Folder_ModId">By mod ID</sys:String>
+
+    <sys:String x:Key="Login_Title">Steam sign-in</sys:String>
+    <sys:String x:Key="Login_Hint">Your password is never stored. Only a refresh token is saved in the Windows protected store (DPAPI).</sys:String>
+    <sys:String x:Key="Login_Username">Account name</sys:String>
+    <sys:String x:Key="Login_Password">Password</sys:String>
+    <sys:String x:Key="Login_SignIn">Sign in</sys:String>
+    <sys:String x:Key="Login_Qr">Sign in with QR code</sys:String>
+    <sys:String x:Key="Login_Logout">Sign out of Steam</sys:String>
+    <sys:String x:Key="Login_GuardTitle">Steam Guard code</sys:String>
+    <sys:String x:Key="Login_GuardSubmit">Submit</sys:String>
+    <sys:String x:Key="Login_QrHint">Scan the QR code with the Steam mobile app.</sys:String>
+    <sys:String x:Key="Login_GuardHintEmail">Enter the code sent to {0}.</sys:String>
+    <sys:String x:Key="Login_GuardHintDevice">Enter the code from the Steam mobile authenticator.</sys:String>
+    <sys:String x:Key="Login_GuardRetry">The previous code was incorrect, try again.</sys:String>
+    <sys:String x:Key="Login_GuardWaiting">Waiting for the Steam Guard code…</sys:String>
+    <sys:String x:Key="Login_DeviceConfirm">Confirm the sign-in in the Steam mobile app.</sys:String>
+    <sys:String x:Key="Login_Account">Account: {0}</sys:String>
+    <sys:String x:Key="Login_NotLoggedIn">Not signed in</sys:String>
+    <sys:String x:Key="Login_NeedUsername">Please enter your Steam account name.</sys:String>
+    <sys:String x:Key="Login_NeedPassword">Please enter your password.</sys:String>
+    <sys:String x:Key="Login_Working">Connecting to Steam…</sys:String>
+    <sys:String x:Key="Login_Success">Signed in as {0}</sys:String>
+    <sys:String x:Key="Login_Cancelled">Sign-in cancelled.</sys:String>
+    <sys:String x:Key="Login_Failed">Sign-in failed: {0}</sys:String>
+    <sys:String x:Key="Login_QrWaiting">Waiting for QR confirmation in the Steam app…</sys:String>
+    <sys:String x:Key="Login_LoggedOut">Signed out of Steam.</sys:String>
+
+    <sys:String x:Key="Js_Add">+ Add</sys:String>
+    <sys:String x:Key="Js_Added">In cart</sys:String>
+    <sys:String x:Key="Js_AddWithDeps">Add with dependencies</sys:String>
+    <sys:String x:Key="Js_AddCollection">Add the whole collection</sys:String>
+    <sys:String x:Key="Js_Collection">Collection</sys:String>
+    <sys:String x:Key="Js_Required">Requires</sys:String>
+    <sys:String x:Key="Js_InCart">In cart</sys:String>
+    <sys:String x:Key="Js_Cart">Cart</sys:String>
+    <sys:String x:Key="Js_ToastAdded">Mods added: {0}</sys:String>
+    <sys:String x:Key="Js_ToastRemoved">Removed from the cart</sys:String>
+    <sys:String x:Key="Js_ToastError">Error: {0}</sys:String>
+    <sys:String x:Key="Js_ToastCollection">Collection added</sys:String>
+    <sys:String x:Key="Js_OpenCart">Open the cart</sys:String>
+    <sys:String x:Key="Js_UnknownGame">Could not detect the game</sys:String>
+
+    <sys:String x:Key="Msg_SelectGame">Select a game to open its Workshop.</sys:String>
+    <sys:String x:Key="Msg_SearchEmpty">Enter a game name.</sys:String>
+    <sys:String x:Key="Msg_GameNotFound">Game not found. Try another name or paste a Workshop URL manually.</sys:String>
+    <sys:String x:Key="Msg_SearchFailed">Search failed: {0}</sys:String>
+    <sys:String x:Key="Msg_GameSelected">Game: {0} (AppID {1})</sys:String>
+    <sys:String x:Key="Msg_CartAdded">Added: {0}, skipped: {1}, errors: {2}</sys:String>
+    <sys:String x:Key="Msg_Enqueued">Added to the queue: {0}</sys:String>
+    <sys:String x:Key="Msg_AlreadyQueued">These mods are already queued.</sys:String>
+    <sys:String x:Key="Msg_NoItems">Nothing to download.</sys:String>
+    <sys:String x:Key="Msg_Queued">Queued</sys:String>
+    <sys:String x:Key="Msg_RetryAttempt">Retry {0} of {1}…</sys:String>
+    <sys:String x:Key="Msg_Paused">Paused</sys:String>
+    <sys:String x:Key="Msg_Cancelled">Cancelled</sys:String>
+    <sys:String x:Key="Msg_OpenFolderFailed">Could not open the folder: {0}</sys:String>
+    <sys:String x:Key="Msg_CheckingUpdates">Checking for updates…</sys:String>
+
+    <sys:String x:Key="Status_Queued">Queued</sys:String>
+    <sys:String x:Key="Status_Downloading">Downloading</sys:String>
+    <sys:String x:Key="Status_Verifying">Verifying</sys:String>
+    <sys:String x:Key="Status_Paused">Paused</sys:String>
+    <sys:String x:Key="Status_WaitingForLogin">Steam sign-in required</sys:String>
+    <sys:String x:Key="Status_Completed">Completed</sys:String>
+    <sys:String x:Key="Status_Failed">Failed</sys:String>
+    <sys:String x:Key="Status_Cancelled">Cancelled</sys:String>
+    <sys:String x:Key="Status_GameNotOwned">Game not owned</sys:String>
+    <sys:String x:Key="Status_Banned">Banned</sys:String>
+    <sys:String x:Key="Status_NotFound">Not found</sys:String>
+    <sys:String x:Key="Status_DiskFull">Disk full</sys:String>
+
+    <sys:String x:Key="Stage_Queued">Waiting</sys:String>
+    <sys:String x:Key="Stage_Download">Downloading chunks</sys:String>
+    <sys:String x:Key="Stage_Verify">Verifying integrity</sys:String>
+    <sys:String x:Key="Stage_SteamCmd">SteamCMD</sys:String>
+    <sys:String x:Key="Stage_Done">Done</sys:String>
+
+    <sys:String x:Key="Err_LoginRequired">The mod requires a Steam sign-in (private, age-restricted, or the game is not available anonymously). Sign in and retry.</sys:String>
+    <sys:String x:Key="Err_GameNotOwned">This account needs to own the game to download the mod.</sys:String>
+    <sys:String x:Key="Err_DiskFull">Not enough free disk space.</sys:String>
+    <sys:String x:Key="Err_NoDownloader">No download channel is available.</sys:String>
+    <sys:String x:Key="Err_Network">Network error or connection lost. Check the internet and retry.</sys:String>
+    <sys:String x:Key="Err_DownloadFailed">Could not download the mod.</sys:String>
+
+    <sys:String x:Key="Update_NoWebView2">Could not start WebView2. Install the Microsoft Edge WebView2 Runtime and restart the app.</sys:String>
+    <sys:String x:Key="Update_OpenRuntime">Download WebView2 Runtime</sys:String>
+
+    <sys:String x:Key="Anon_Supported">🟢 Anonymous allowed</sys:String>
+    <sys:String x:Key="Anon_Blocked">🟡 Steam / Mirror required</sys:String>
+    <sys:String x:Key="Anon_Unknown">⚪ Anonymous: ?</sys:String>
+    <sys:String x:Key="Anon_Supported_Tip">Valve allows direct anonymous download of Workshop mods for this game.</sys:String>
+    <sys:String x:Key="Anon_Blocked_Tip">Valve blocks anonymous Workshop downloads for this game. A Steam account owning the game is required for official servers.</sys:String>
+    <sys:String x:Key="Anon_Unknown_Tip">Anonymous download status is unverified for this game. If Access Denied occurs, Valve enforces game ownership.</sys:String>
+
+    <sys:String x:Key="Btn_PasteLink">📋 Paste link</sys:String>
+    <sys:String x:Key="Btn_PasteLink_Tip">Paste a mod URL or ID from the clipboard</sys:String>
+    <sys:String x:Key="Btn_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Msg_ClipboardEmpty">Clipboard is empty.</sys:String>
+    <sys:String x:Key="Msg_InvalidModLink">No valid mod link or Workshop ID found in clipboard.</sys:String>
+
+    <sys:String x:Key="Cart_AlreadyInstalled">✓ Already installed in game</sys:String>
+
+    <sys:String x:Key="History_DeleteFiles">Delete files</sys:String>
+    <sys:String x:Key="History_DeleteFilesTitle">Delete mod</sys:String>
+    <sys:String x:Key="History_DeleteFilesConfirm">Delete files for mod “{0}” from the game folder? Files will be permanently removed from disk.</sys:String>
+    <sys:String x:Key="History_DeletedSuccess">Mod files for “{0}” were removed from disk.</sys:String>
+
+    <sys:String x:Key="Settings_PresetRecommended">Recommended mod folder for standalone games:</sys:String>
+    <sys:String x:Key="Settings_ApplyPreset">Apply path</sys:String>
+    <sys:String x:Key="Settings_PresetApplied">Standard path applied: {0}</sys:String>
+
+    <sys:String x:Key="Header_Login_Tip">Sign-in via SteamKit2 (required for games with blocked anonymous access). Does not affect browser.</sys:String>
+    <sys:String x:Key="Login_Notice">💡 Signing in here connects the SteamKit2 client to download protected depots. It does not require signing in to the Steam website in the browser.</sys:String>
+
+    <sys:String x:Key="Btn_BatchImport">📦 Batch import</sys:String>
+    <sys:String x:Key="Btn_BatchImport_Tip">Paste a list of mod links or IDs and add all at once</sys:String>
+    <sys:String x:Key="Batch_Title">Batch Mod Import</sys:String>
+    <sys:String x:Key="Batch_Subtitle">Quickly add and download from a list of URLs or IDs</sys:String>
+    <sys:String x:Key="Batch_Hint">Paste mod links or Workshop IDs (separated by spaces, commas, or new lines):</sys:String>
+    <sys:String x:Key="Batch_IncludeDeps">Automatically find and include required dependencies</sys:String>
+    <sys:String x:Key="Batch_AddToCart">Add to cart</sys:String>
+    <sys:String x:Key="Batch_DownloadNow">Download now</sys:String>
+    <sys:String x:Key="Batch_FoundCount">Detected mods / links: {0}</sys:String>
+    <sys:String x:Key="Batch_Resolving">Fetching details via Steam API...</sys:String>
+
+    <sys:String x:Key="Nav_Installed">Installed</sys:String>
+    <sys:String x:Key="Installed_Title">Installed Mods</sys:String>
+    <sys:String x:Key="Installed_Count">Mods: {0}</sys:String>
+    <sys:String x:Key="Installed_TotalSize">Total size: {0}</sys:String>
+    <sys:String x:Key="Installed_SearchTip">Search by title, folder, or author...</sys:String>
+    <sys:String x:Key="Installed_Scan">⟳ Scan</sys:String>
+    <sys:String x:Key="Installed_OpenGameFolder">📁 Game folder</sys:String>
+    <sys:String x:Key="Installed_OpenFolder">Folder</sys:String>
+    <sys:String x:Key="Installed_Workshop">Workshop</sys:String>
+    <sys:String x:Key="Installed_Delete">Delete</sys:String>
+    <sys:String x:Key="Installed_DeleteTitle">Delete mod</sys:String>
+    <sys:String x:Key="Installed_DeleteConfirm">Delete mod “{0}” from disk? This action cannot be undone.</sys:String>
+    <sys:String x:Key="Installed_NotFound">Mod destination folder not found or not set in Settings.</sys:String>
+    <sys:String x:Key="Installed_Scanning">Scanning installed mods...</sys:String>
+    <sys:String x:Key="Installed_Empty">No installed mods found in target folder. Download mods from Workshop or check path in Settings.</sys:String>
+    <sys:String x:Key="Installed_Col_Title">Title / Author</sys:String>
+    <sys:String x:Key="Installed_Col_Folder">Folder name</sys:String>
+    <sys:String x:Key="Installed_Col_Version">Version</sys:String>
+    <sys:String x:Key="Installed_Col_Size">Size</sys:String>
+    <sys:String x:Key="Installed_Col_Date">Date modified</sys:String>
+    <sys:String x:Key="Installed_Col_Actions">Actions</sys:String>
+
+    <sys:String x:Key="Downloads_FindMirror">🌐 Find on mirror</sys:String>
+    <sys:String x:Key="Downloads_FindMirror_Tip">Open mirror (Skymods) for this mod in the built-in browser</sys:String>
+    <sys:String x:Key="Downloads_OpenMirrorAll">🌐 Find on mirror</sys:String>
+    <sys:String x:Key="Downloads_OpenMirrorAll_Tip">Open first blocked mod page on Skymods mirror</sys:String>
+    <sys:String x:Key="Btn_OpenMirrorNav">🌐 Skymods Mirror</sys:String>
+    <sys:String x:Key="Btn_OpenMirrorNav_Tip">Open Skymods mod catalogue for current game</sys:String>
+    <sys:String x:Key="Msg_BrowserDownloadStarting">Downloading mod archive: {0}...</sys:String>
+    <sys:String x:Key="Msg_ModInstalledFromMirror">✅ Mod “{0}” was downloaded from mirror and installed into the game!</sys:String>
+    <sys:String x:Key="Msg_MirrorOpened">Opened mirror search for “{0}”. Click “Download” on the page.</sys:String>
+    <sys:String x:Key="Js_Preview">👁</sys:String>
+    <sys:String x:Key="Js_PreviewTitle">Quick preview</sys:String>
+    <sys:String x:Key="Js_Mirror">🌐 Mirror</sys:String>
+    <sys:String x:Key="Js_MirrorTitle">Open this mod on mirror (Skymods / web)</sys:String>
+    <sys:String x:Key="Js_DrawerMirror">🌐 Download from mirror (Skymods)</sys:String>
+    <sys:String x:Key="Js_DrawerClose">Close</sys:String>
+    <sys:String x:Key="Js_DrawerOpenPage">Open full page</sys:String>
+    <sys:String x:Key="Js_DrawerLoading">Loading mod details...</sys:String>
+
+    <sys:String x:Key="Mirror_OpenInternal">Open in built-in browser</sys:String>
+    <sys:String x:Key="Mirror_OpenExternal">Open in external browser (Chrome / Edge)</sys:String>
+
+    <sys:String x:Key="Btn_InstallArchive">📦 Install archive</sys:String>
+    <sys:String x:Key="Btn_InstallArchive_Tip">Select mod archive (.zip / .bin / .gma) from disk and install into game (or drag and drop into window)</sys:String>
+    <sys:String x:Key="InstallArchive_DialogTitle">Select mod archive</sys:String>
+    <sys:String x:Key="Mirror_SearchGoogle">🔍 Search on Google (download zip / modsbase)</sys:String>
+    <sys:String x:Key="Mirror_SearchYandex">🔍 Search on Yandex</sys:String>
+    <sys:String x:Key="Mirror_InstallLocalArchive">📦 Select downloaded archive (.zip)...</sys:String>
+
+    <sys:String x:Key="Mirror_SearchParadox">🏛️ Search on Paradox Mods</sys:String>
+    <sys:String x:Key="Mirror_OpenSkymods">🌐 Open on Skymods (mirror with VPN)</sys:String>
+</ResourceDictionary>
