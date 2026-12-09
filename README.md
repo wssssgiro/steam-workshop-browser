@@ -2,10 +2,15 @@
 
 [Русская версия](README.ru.md) | **English**
 
+[![Latest release](https://img.shields.io/github/v/release/wssssgiro/steam-workshop-browser?label=release)](https://github.com/wssssgiro/steam-workshop-browser/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/wssssgiro/steam-workshop-browser/total?label=downloads)](https://github.com/wssssgiro/steam-workshop-browser/releases)
+[![License](https://img.shields.io/github/license/wssssgiro/steam-workshop-browser?label=license)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)](https://github.com/wssssgiro/steam-workshop-browser/releases/latest)
+
 A Steam Workshop browser and mod downloader for Windows: a built-in Workshop browser,
 a cart, a download queue, an installed-mods manager, and update checks.
 
-![Steam Workshop Browser](screenshot.png)
+![Steam Workshop Browser](demo.gif)
 
 ## Features
 

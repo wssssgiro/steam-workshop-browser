@@ -35,6 +35,7 @@
     <sys:String x:Key="Cart_IncludeDeps">Add dependencies</sys:String>
     <sys:String x:Key="Cart_DownloadAll">Download all</sys:String>
     <sys:String x:Key="Cart_Clear">Clear</sys:String>
+    <sys:String x:Key="Cart_Export">Export</sys:String>
     <sys:String x:Key="Cart_Remove">Remove</sys:String>
     <sys:String x:Key="Cart_Download">Download</sys:String>
     <sys:String x:Key="Cart_Count_One">{0} mod</sys:String>

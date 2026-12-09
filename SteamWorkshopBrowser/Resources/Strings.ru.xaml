@@ -35,6 +35,7 @@
     <sys:String x:Key="Cart_IncludeDeps">Добавлять зависимости</sys:String>
     <sys:String x:Key="Cart_DownloadAll">Скачать всё</sys:String>
     <sys:String x:Key="Cart_Clear">Очистить</sys:String>
+    <sys:String x:Key="Cart_Export">Экспорт</sys:String>
     <sys:String x:Key="Cart_Remove">Удалить</sys:String>
     <sys:String x:Key="Cart_Download">Скачать</sys:String>
     <sys:String x:Key="Cart_Count_One">{0} мод</sys:String>
@@ -230,7 +231,7 @@
     <sys:String x:Key="History_DeleteFilesConfirm">Удалить файлы мода «{0}» из папки игры? Файлы будут безвозвратно удалены с диска.</sys:String>
     <sys:String x:Key="History_DeletedSuccess">Файлы мода «{0}» удалены с диска.</sys:String>
 
-    <sys:String x:Key="Settings_PresetRecommended">Рекомендуемая папка модов для пиратки:</sys:String>
+    <sys:String x:Key="Settings_PresetRecommended">Рекомендуемая папка модов для этой игры:</sys:String>
     <sys:String x:Key="Settings_ApplyPreset">Применить путь</sys:String>
     <sys:String x:Key="Settings_PresetApplied">Применен стандартный путь: {0}</sys:String>
 

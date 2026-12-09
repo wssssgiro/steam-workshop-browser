@@ -403,7 +403,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <Button Grid.Column="0" Content="Экспорт" Command="{Binding Cart.ExportListCommand}"
+                                        <Button Grid.Column="0" Content="{DynamicResource Cart_Export}" Command="{Binding Cart.ExportListCommand}"
                                                 Style="{StaticResource SmallButton}" Margin="0,0,4,0"
                                                 HorizontalContentAlignment="Center" />
                                         <Button Grid.Column="1" Content="{DynamicResource Cart_Clear}" Command="{Binding Cart.ClearCommand}"
@@ -842,7 +842,7 @@
                                                 Command="{Binding Settings.BrowseGameFolderCommand}" IsEnabled="{Binding Settings.HasGame}" />
                                     </Grid>
 
-                                    <!-- Баннер рекомендации пути под пиратку для выбранной игры -->
+                                    <!-- Баннер рекомендации пути установки модов для выбранной игры -->
                                     <Border Background="#16202D" BorderBrush="#1B3A5A" BorderThickness="1" CornerRadius="6"
                                             Padding="10,8" Margin="0,8,0,0"
                                             Visibility="{Binding Settings.HasPreset, Converter={StaticResource BoolToVisibility}}">

@@ -117,7 +117,7 @@ public sealed class GamePresetsService
             AnonymousStatus = AnonymousSupport.Blocked,
             RecommendedPath = Path.Combine(localAppData, "Teardown", "mods"),
             ModsSubfolder = "mods",
-            Description = "Папка модов пиратки: %LOCALAPPDATA%\\Teardown\\mods или подпапка mods игры."
+            Description = "Стандартная папка модов игры: %LOCALAPPDATA%\\Teardown\\mods или подпапка mods игры."
         });
 
         // 8. People Playground (1118200)
@@ -284,7 +284,7 @@ public sealed class GamePresetsService
 
     /// <summary>
     /// Генерирует дескриптор .mod для игр Paradox (Stellaris, HOI4, CK3),
-    /// необходимый пиратским лаунчерам для распознавания мода.
+    /// необходимый игровым лаунчерам для распознавания мода.
     /// </summary>
     public void EnsureParadoxDescriptor(string destinationFolder, string modFolderName, string modTitle, ulong modId)
     {

@@ -5,7 +5,7 @@
 Обозреватель и загрузчик модов Steam Workshop для Windows: встроенный браузер мастерской,
 корзина, очередь загрузок, менеджер установленных модов и проверка обновлений.
 
-![Steam Workshop Browser](screenshot.png)
+![Steam Workshop Browser](demo.gif)
 
 ## Возможности
 
