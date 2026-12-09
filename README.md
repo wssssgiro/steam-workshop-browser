@@ -36,7 +36,7 @@
 ## Сборка из исходников
 
 ```powershell
-git clone https://github.com/<owner>/steam-workshop-browser.git
+git clone https://github.com/wssssgiro/steam-workshop-browser.git
 cd steam-workshop-browser
 dotnet build SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release
 ```
@@ -47,10 +47,14 @@ dotnet build SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release
 .\SteamWorkshopBrowser\bin\Release\net8.0-windows\win-x64\SteamWorkshopBrowser.exe
 ```
 
-Публикация одного самораспаковывающегося каталога:
+Публикация готового каталога:
 
 ```powershell
-dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r win-x64
+# компактная сборка (~5 МБ): нужен установленный .NET 8 Desktop Runtime
+dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r win-x64 --self-contained false -o dist
+
+# самодостаточная сборка (~65 МБ): .NET внутри, ничего доустанавливать не нужно
+dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r win-x64 --self-contained true -o dist-full
 ```
 
 ## Где хранятся данные
@@ -69,12 +73,15 @@ dotnet publish SteamWorkshopBrowser/SteamWorkshopBrowser.csproj -c Release -r wi
 Приложение обращается к GitHub Releases API:
 
 ```text
-GET https://api.github.com/repos/<owner>/<repo>/releases/latest
+GET https://api.github.com/repos/wssssgiro/steam-workshop-browser/releases/latest
 ```
 
-- Репозиторий задаётся в настройках (поле «GitHub-репозиторий», формат `owner/repo`).
+- Репозиторий задаётся в настройках (поле «GitHub-репозиторий», формат `owner/repo`);
+  по умолчанию стоит `wssssgiro/steam-workshop-browser`.
 - Версия приложения сравнивается с `tag_name` релиза (тег можно писать как `v1.1.0`).
 - Если репозиторий или релиз не найдены, приложение покажет понятное сообщение, а не «не настроено».
+- Для приватного репозитория GitHub API без токена отвечает `404`, поэтому проверка обновлений
+  рассчитана на публичный репозиторий.
 
 Чтобы проверка находила обновления, создайте релиз с тегом, например `v1.1.0`, и приложите
 собранный архив как asset.
