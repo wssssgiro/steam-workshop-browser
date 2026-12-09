@@ -16,7 +16,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Authors>SteamWorkshopBrowser</Authors>
     <Description>Обозреватель и загрузчик модов Steam Workshop для любой игры.</Description>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>

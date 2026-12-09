@@ -295,7 +295,7 @@
                                         Visibility="Collapsed" Padding="10,8">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                         <TextBlock x:Name="SystemBrowserText" VerticalAlignment="Center"
-                                                   Text="Не удалось открыть страницу во встроенном браузере." />
+                                                   Text="{DynamicResource Browser_OpenSystemSuggestion}" />
                                         <Button x:Name="OpenSystemBrowserButton" Content="{DynamicResource Common_Open}"
                                                 Margin="12,0,0,0" Click="OpenSystemBrowser_Click" />
                                         <Button Content="×" Margin="8,0,0,0" Style="{StaticResource SmallButton}"
@@ -635,8 +635,11 @@
                                                 <DataTemplate>
                                                     <StackPanel Margin="0,2">
                                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                                        <TextBlock Text="{Binding Author, StringFormat='Автор: {0}'}" Style="{StaticResource MutedText}"
-                                                                   Visibility="{Binding Author, Converter={StaticResource EmptyStringToVisibility}}" />
+                                                        <StackPanel Orientation="Horizontal"
+                                                                    Visibility="{Binding Author, Converter={StaticResource EmptyStringToVisibility}}">
+                                                            <TextBlock Text="{DynamicResource Installed_Author}" Style="{StaticResource MutedText}" />
+                                                            <TextBlock Text="{Binding Author}" Style="{StaticResource MutedText}" Margin="4,0,0,0" />
+                                                        </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>

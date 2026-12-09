@@ -90,8 +90,8 @@ public sealed partial class CartViewModel : ObservableObject
 
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Экспорт списка модов",
-            Filter = "Текстовый файл (*.txt)|*.txt|JSON (*.json)|*.json",
+            Title = _services.Localization.Get("Cart_ExportTitle"),
+            Filter = _services.Localization.Get("Cart_ExportFilter"),
             FileName = $"workshop-list-{DateTime.Now:yyyyMMdd-HHmm}.txt"
         };
         if (dialog.ShowDialog() != true)
@@ -104,11 +104,11 @@ public sealed partial class CartViewModel : ObservableObject
             var lines = Items.Select(x =>
                 $"https://steamcommunity.com/sharedfiles/filedetails/?id={x.Id}\t{x.Title}\t{x.GameName}");
             File.WriteAllLines(dialog.FileName, lines);
-            StatusMessage?.Invoke($"Список сохранён: {dialog.FileName}");
+            StatusMessage?.Invoke(_services.Localization.Format("Cart_ExportSaved", dialog.FileName));
         }
         catch (Exception ex)
         {
-            StatusMessage?.Invoke($"Не удалось сохранить список: {ex.Message}");
+            StatusMessage?.Invoke(_services.Localization.Format("Cart_ExportFailed", ex.Message));
         }
     }
 

@@ -124,8 +124,8 @@ public partial class MainWindow : Window
 
         var completed = _services.Orchestrator.CompletedCount;
         var failed = _services.Orchestrator.Items.Count(x => x.IsFinished && x.Status != DownloadStatus.Completed);
-        _trayIcon.BalloonTipTitle = "Steam Workshop Browser";
-        _trayIcon.BalloonTipText = $"Очередь завершена: успешно {completed}, с ошибками {failed}.";
+        _trayIcon.BalloonTipTitle = _services.Localization.Get("Tray_QueueFinishedTitle");
+        _trayIcon.BalloonTipText = _services.Localization.Format("Tray_QueueFinished", completed, failed);
         _trayIcon.ShowBalloonTip(5000);
     }
 
@@ -393,6 +393,8 @@ public partial class MainWindow : Window
             return;
         }
 
+        url = ApplySteamLanguage(url);
+
         if (!_webViewReady || Browser.CoreWebView2 is null)
         {
             _pendingUrl = url;
@@ -407,6 +409,38 @@ public partial class MainWindow : Window
         {
             _services.Log.Warn("Не удалось открыть адрес в WebView2: " + ex.Message);
         }
+    }
+
+    /// <summary>
+    /// Steam показывает страницы на языке аккаунта/куки, а не на языке приложения.
+    /// Добавляем параметр l=, чтобы страница мастерской совпадала с выбранным языком интерфейса.
+    /// </summary>
+    private string ApplySteamLanguage(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+        {
+            return url;
+        }
+
+        if (!uri.Host.Contains("steamcommunity.com", StringComparison.OrdinalIgnoreCase) &&
+            !uri.Host.Contains("steampowered.com", StringComparison.OrdinalIgnoreCase))
+        {
+            return url;
+        }
+
+        var language = string.Equals(_services.Localization.Language, "en", StringComparison.OrdinalIgnoreCase)
+            ? "english"
+            : "russian";
+
+        var builder = new UriBuilder(uri);
+        var query = builder.Query.TrimStart('?');
+        var parts = query
+            .Split('&', StringSplitOptions.RemoveEmptyEntries)
+            .Where(p => !p.StartsWith("l=", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        parts.Add("l=" + language);
+        builder.Query = string.Join('&', parts);
+        return builder.Uri.ToString();
     }
 
     private void OnNavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)

@@ -72,7 +72,7 @@ public partial class DownloadJobItem : ObservableObject
         DownloadSource.SteamKit => "SteamKit2",
         DownloadSource.SteamCmd => "SteamCMD",
         DownloadSource.DirectUrl => "Direct URL",
-        DownloadSource.Mirror => "Зеркало",
+        DownloadSource.Mirror => App.Services?.Localization.Get("Source_Mirror") ?? "Mirror",
         _ => string.Empty
     };
 
